@@ -51,7 +51,10 @@ curl -O "$url" || fatal "Download of $url failed"
 unzip "$filename" || fatal "Unzip of $filename failed"
 [[ -d "$dirname" ]] || fatal "Directory $dirname missing after unzip"
 mv "$dirname"/*.{c,h} .
-mv shell.c shell.c.disabled
+printf "#ifdef TAILSCALE_CGO_SHELL\n#define main sqlite3_shell\n#endif\n\n" > "$repodir/cmd/sqlite3/shell.c"
+cat shell.c >> "$repodir/cmd/sqlite3/shell.c"
+printf "\n\n#ifdef TAILSCALE_CGO_SHELL\n#undef main\n#endif\n" >> "$repodir/cmd/sqlite3/shell.c"
+rm shell.c
 mv sqlite3.c sqlite3.c_partial
 printf "#ifndef SQLITE_TRUNK\n\n" > sqlite3.c
 cat sqlite3.c_partial >> sqlite3.c

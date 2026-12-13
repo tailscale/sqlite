@@ -1,3 +1,4 @@
 cgosqlite/sqlite3.c linguist-vendored
 cgosqlite/sqlite3.h linguist-vendored
 cgosqlite/sqlite3ext.h linguist-vendored
+cmd/sqlite3/shell.c linguist-vendored

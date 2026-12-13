@@ -10,6 +10,7 @@ on:
       - version-url.txt
       - update-sqlite.sh
       - cgosqlite/**
+      - cmd/sqlite3/shell.c
 
 permissions:
   contents: read
