@@ -86,7 +86,7 @@ var alwaysCopyBlob atomic.Bool
 // UsesAfterClose counts the number of times an operation was attempted on a
 // connection after it was closed.
 //
-// This is reassigned by the sqlite package in init.
+// This is reassigned by the cgoregister package in init.
 var UsesAfterClose = new(expvar.Map)
 
 // SetAlwaysCopyBlob sets whether [Stmt.ColumnBlob] should copy the blob data

@@ -13,6 +13,7 @@ import (
 	"time"
 
 	"github.com/tailscale/sqlite"
+	_ "github.com/tailscale/sqlite/cgoregister"
 )
 
 func TestActiveTxs(t *testing.T) {
