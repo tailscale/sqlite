@@ -4,6 +4,11 @@
 
 // Package sqlite implements a database/sql driver for SQLite3.
 //
+// Callers must register the cgo-backed SQLite implementation in their main or
+// test package by blank-importing github.com/tailscale/sqlite/cgoregister:
+//
+//	import _ "github.com/tailscale/sqlite/cgoregister"
+//
 // This driver requires a file: URI always be used to open a database.
 // For details see https://sqlite.org/c3ref/open.html#urifilenames.
 //
@@ -84,7 +89,7 @@ import (
 )
 
 var Open sqliteh.OpenFunc = func(string, sqliteh.OpenFlags, string) (sqliteh.DB, error) {
-	return nil, fmt.Errorf("cgosqlite.Open is missing")
+	return nil, fmt.Errorf(`cgosqlite.Open is missing (did you import _ "github.com/tailscale/sqlite/cgoregister"?)`)
 }
 
 // ConnInitFunc is a function called by the driver on new connections.
