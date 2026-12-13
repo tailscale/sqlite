@@ -1,3 +1,7 @@
+#ifdef TAILSCALE_CGO_SHELL
+#define main sqlite3_shell
+#endif
+
 /*
 ** This is the amalgamated source code to the "sqlite3" or "sqlite3.exe"
 ** command-line shell (CLI) for SQLite.  This file is automatically
@@ -37413,3 +37417,8 @@ void fiddle_exec(const char * zSql){
 }
 #endif /* SQLITE_SHELL_FIDDLE */
 /************************* End src/shell.c.in ******************/
+
+
+#ifdef TAILSCALE_CGO_SHELL
+#undef main
+#endif
